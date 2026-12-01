@@ -1,10 +1,10 @@
 ﻿$ErrorActionPreference = 'Stop'
 $toolsDir = "$(Split-Path -Parent $MyInvocation.MyCommand.Definition)"
 
-$urlX64 = 'https://github.com/colbymchenry/codegraph/releases/download/v1.6.5/codegraph-win32-x64.zip'
-$urlArm64 = 'https://github.com/colbymchenry/codegraph/releases/download/v1.6.5/codegraph-win32-arm64.zip'
-$checksumX64 = '1f397851dd9c3f8455c7d13761648307efa2844c200f8696ba570296a5eda70a'
-$checksumArm64 = 'ac45354fb3040f89af720f45499c86ef2378854cfdc4898a7a9c7d25f2e7d625'
+$urlX64 = 'https://github.com/colbymchenry/codegraph/releases/download/v1.6.7/codegraph-win32-x64.zip'
+$urlArm64 = 'https://github.com/colbymchenry/codegraph/releases/download/v1.6.7/codegraph-win32-arm64.zip'
+$checksumX64 = 'b2c7c9d71ecb7616103f50b9592e15cbc21877667d3c4f530a48ed354060ad2c'
+$checksumArm64 = 'dedf14412c1c19827bbc75391c2f1f522410b9bab4596d2139c5a94b1f11e68f'
 $version = $env:ChocolateyPackageVersion
 
 switch ([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()) {
