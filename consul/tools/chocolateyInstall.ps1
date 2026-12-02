@@ -5,11 +5,11 @@ $packageParameters = Get-PackageParameters
 # Download and unzip consul
 $package = @{
   PackageName   = 'consul'
-  Url           = 'https://releases.hashicorp.com/consul/2.1.0/consul_2.1.0_windows_386.zip'
-  Url64bit      = 'https://releases.hashicorp.com/consul/2.1.0/consul_2.1.0_windows_amd64.zip'
+  Url           = 'https://releases.hashicorp.com/consul/2.1.1/consul_2.1.1_windows_386.zip'
+  Url64bit      = 'https://releases.hashicorp.com/consul/2.1.1/consul_2.1.1_windows_amd64.zip'
   UnzipLocation = $toolsPath
-  Checksum      = '355cba435d4a9a1e005c78402e37d3c5681b20e29083d454d99dc2be1f2c33c2'
-  Checksum64    = '10d28650868eff28502e541a1df5dc388e6da79f611bd6b6177871c9d02576db'
+  Checksum      = '3aaa1941f52a985ab8d47392219701f50d566ee00224f80b0b0a717a3ef55c16'
+  Checksum64    = '17d419b78357d34d04e2008bf0e12e490c681d657c546abdaadc12ed89e1dcc4'
   ChecksumType  = 'sha256'
 }
 Install-ChocolateyZipPackage @package
