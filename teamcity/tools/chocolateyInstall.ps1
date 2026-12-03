@@ -1,10 +1,10 @@
 ﻿$ErrorActionPreference = 'Stop'; # stop on all errors
 $toolsDir   = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 
-$filename = 'TeamCity-2026.1.6.tar.gz'
-$checksum = '26c5fb3d84fe25d46b0295f6446e3f30b47cdfb1422dc41c04f5eb38e4262519'
+$filename = 'TeamCity-2026.1.7.tar.gz'
+$checksum = '996f4f0560c341846e85b7c93be47f731413e05da3f056c1a06a97dea1db8444'
 
-$url = 'https://download.jetbrains.com/teamcity/TeamCity-2026.1.6.tar.gz'
+$url = 'https://download.jetbrains.com/teamcity/TeamCity-2026.1.7.tar.gz'
 $packagePath = $(Split-Path -parent $toolsDir)
 $installPath = Join-Path $packagePath $filename
 
