@@ -1,10 +1,10 @@
 ﻿$ErrorActionPreference = 'Stop'; # stop on all errors
 $toolsDir   = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 
-$filename = 'JetBrains.dotUltimate.2026.3.0.2.exe'
-$checksum = 'be3189e6e55938f6d221b873efe98afe3b9427e0b01d7621cad26c354224637b'
+$filename = 'JetBrains.dotUltimate.2026.3.1.exe'
+$checksum = '57187d6e56b210fc598558c8cc7809ff8ab66bc57a09caf4c94d2c385b970ac2'
 
-$url = 'https://download.jetbrains.com/resharper/dotUltimate.2026.3.0.2/JetBrains.dotUltimate.2026.3.0.2.zip'
+$url = 'https://download.jetbrains.com/resharper/dotUltimate.2026.3.1/JetBrains.dotUltimate.2026.3.1.zip'
 $packagePath = $(Split-Path -parent $toolsDir)
 $installPath = Join-Path $packagePath $filename
 
