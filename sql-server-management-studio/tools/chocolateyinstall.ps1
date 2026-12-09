@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop';
 
-$fullUrl = 'https://download.visualstudio.microsoft.com/download/pr/646c5a89-4d3a-4f43-985e-9c4c6771f304/aa41d11ce4dbb0308ade75ac7d30471ecda507049827b123b8c6e1373607b68b/vs_SSMS.exe'
-$fullChecksum = 'AA41D11CE4DBB0308ADE75AC7D30471ECDA507049827B123B8C6E1373607B68B'
+$fullUrl = 'https://download.visualstudio.microsoft.com/download/pr/a8fa9394-7596-49c5-908a-a6fb08c46678/0c82e77b64c6837337f70e07d1ee84eb39ca0e234b6bd110710334342a096c1c/vs_SSMS.exe'
+$fullChecksum = '0C82E77B64C6837337F70E07D1EE84EB39CA0E234B6BD110710334342A096C1C'
 
 Install-VisualStudio `
   -PackageName 'sql-server-management-studio' `
