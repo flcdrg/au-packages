@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop';
 $toolsDir     = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 
-$url = 'https://download.red-gate.com/installers/SQLToolbelt/2026-12-01/SQLToolbelt.exe'
-$checksum = '1677855D02FE65389F0AAE0ECFE097CEF264C9B21BDF36A91EAE8F5C66318CC9'
+$url = 'https://download.red-gate.com/installers/SQLToolbelt/2026-12-08/SQLToolbelt.exe'
+$checksum = '28B5DDC65CE180FE12BC4CBDA8A13E8988BA454D14E105455748D9E9A1220978'
 
 $validProductPackageNames = @(
   "SQL Compare",
