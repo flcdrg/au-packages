@@ -6,7 +6,7 @@ Get-Process ZoomIt64 -ErrorAction SilentlyContinue | Stop-Process
 
 $packageName = 'zoomit'
 $url = 'https://download.sysinternals.com/files/ZoomIt.zip'
-$checksum = '4367C2CB32194B3A4B4C3DB8DBBC29760BD9FFB4F42C1184E198D668E952973F'
+$checksum = '3FE63CE9D1D4794D8B4EE439725947E5E0B7B16C1A607EE5830F809BA56268A6'
 
 $toolsDir = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 Install-ChocolateyZipPackage -PackageName "$packageName" `
