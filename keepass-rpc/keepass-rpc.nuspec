@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>keepass-rpc</id>
-    <version>2.0.2</version>
+    <version>2.1.0</version>
     <packageSourceUrl>https://github.com/flcdrg/au-packages/tree/master/keepass-rpc</packageSourceUrl>
     <owners>flcdrg</owners>
     <title>KeePass RPC Plugin</title>
@@ -19,15 +19,28 @@
     <tags>keepass keefox keepassrpc plugin</tags>
     <summary>KeePassRPC plugin that needs to be installed inside KeePass in order for KeeFox to be able to connect your browser to your passwords</summary>
     <description>KeePassRPC plugin that needs to be installed inside KeePass in order for KeeFox to be able to connect your browser to your passwords </description>
-    <releaseNotes>In this version we have made significant changes to how we record configuration of entries and their form fields. In almost all cases there will be no visible impact of the change but it allows us to add a variety of long-desired features to Kee in future. Rolling back to version 1.x is not possible without a corresponding rollback to your backup KDBX file so please check everything works correctly before making a lot of changes to the information stored in your KDBX file.
+    <releaseNotes>SRP and key challenge response authentication improvements:
 
-See the corresponding beta testing announcement for more details:
+1. We limit the number of attempts to guess the pairing code
+2. We explicitly close the connection independently of the lifespan of the connection window
+3. The SRP code window now closes rather than just hides
+4. We throttle failed attempts (this is an anti-spam/DOS mechanism)
+5. Refactored the SRP code to use clearer property names and an improved architecture to help understanding
+6. We wrote numerous automated tests to guard against any of these protections regressing in future
+7. We implemented improvements to the SRP and KeyChallengeResponse algorithms to protect against variable time oracles revealing something about the secret.
 
-https://forum.kee.pm/t/keepassrpc-version-2-is-now-available-for-beta-testing/4501
+Many of these changes are defence in depth adjustments rather than directly addressing the known vulnerabilities.
 
-As usual, we will be enabling the update notifications for this version at least a week or two after we have set this as the latest stable release.
+Also included in version 2.1.0:
 
-Changes since v2.0.0: Fixes default placeholder fallback for entries so that database-wide placeholder enablement works again. Although we still don't recommend this approach in the long-term.</releaseNotes>
+* Full support for transferring our new configuration data, to enable many improvements and new features in the Kee browser extension
+* Improvements to icon quality
+* Improvements to detection of when an entry configuration has been changed while the KeePass Entry dialog is open (thanks to @a-s-z-home)
+* Improved search performance
+* Enabled targetting of a specific database in more situations, rather than always defaulting to the active database
+* Additional smaller bug fixes
+
+The forum post has more details: [pending]</releaseNotes>
     <dependencies>
       <dependency id="keepass" version="2.0" />
     </dependencies>

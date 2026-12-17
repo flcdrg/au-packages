@@ -9,8 +9,8 @@ $packageArgs = @{
   silentArgs   = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-'
   
   validExitCodes= @(0) #please insert other valid exit codes here
-  url64bit      = 'https://www.sleepfiles.com/OSCAR/2.1.1/OSCAR-2.1.1-Win64.exe'
-  checksum64    = '8756c7d4732a82a6ad88e5b08afc6c987e103d3ffac6e18bd5f83b1d6dfee0b2'
+  url64bit      = 'https://www.sleepfiles.com/OSCAR/2.2.0/OSCAR-2.2.0-Win64.exe'
+  checksum64    = '0d2c6ad01aa6bcfb7205f44e29a18ab0813989f883d8790ff120616841d1ad88'
   checksumType64= 'sha256'
   destination   = $toolsDir
 }

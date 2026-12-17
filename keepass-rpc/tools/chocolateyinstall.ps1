@@ -3,8 +3,8 @@ $toolsDir   = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 
 . "${toolsDir}\common.ps1"
 
-$url           = 'https://github.com/kee-org/keepassrpc/releases/download/v2.0.2/KeePassRPC.plgx'
-$checksum      = 'fad2fa6f502b9b6624385c952bfe9d5f18077c843e855e738b34a88d5b6fc67e'
+$url           = 'https://github.com/kee-org/keepassrpc/releases/download/v2.1.0/KeePassRPC.plgx'
+$checksum      = '3839ba1e93c03f42e894a69be95512b969ff3de3e1f549839cacc4ede4b2992f'
 
 $packagePath = $(Split-Path -parent $toolsDir)
 $downloadPath = Join-Path $packagePath "KeePassRPC.plgx"
