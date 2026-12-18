@@ -1,6 +1,6 @@
 ﻿$ErrorActionPreference = 'Stop'; # stop on all errors
 
-$version = '2026.1.7';
+$version = '2026.2.4';
 
 $options = @{
   version = $version;
