@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop';
 $toolsDir     = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$checksum = '08270A140B1DBDCCC33D9260A1E94F454C73D29EE3FF6D26B5D08B6E40B33425'
-$url = 'https://download.red-gate.com/installers/DotNETDeveloperBundle/2026-12-09/DotNETDeveloperBundle.exe'
+$checksum = '360E950CDFF8502D23C9FA09562F6EA51F1A0FC6AB8D8353FF77964ABB561390'
+$url = 'https://download.red-gate.com/installers/DotNETDeveloperBundle/2026-12-18/DotNETDeveloperBundle.exe'
 
 $packageArgs = @{
   packageName   = $env:ChocolateyPackageName
