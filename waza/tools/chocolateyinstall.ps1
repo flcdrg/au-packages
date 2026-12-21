@@ -1,9 +1,9 @@
 ﻿$ErrorActionPreference = 'Stop'
 $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 
-$releaseTag = 'v0.42.8'
-$checksum64 = '95d374338737f3cf0e196a83ad74347522904d012c4d9ecc41cd0772a725f7f3'
-$checksumArm64 = '7d1be21c2eb93a9473a76b0584fea2dc435045a58e12436933030940dfd859ff'
+$releaseTag = 'v0.42.9'
+$checksum64 = 'a81c27239c066a21786e50e5920bcd50534e6ddfe81906ca3b7fc1e8c8b81927'
+$checksumArm64 = '346898050c4c29764d5cfff1deb229ed5d03a64b095fcf0fbef1d7fabb90953c'
 
 # OSArchitecture reports the native OS architecture even when PowerShell itself runs emulated (e.g. x64 on ARM64)
 $osArchitecture = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture
