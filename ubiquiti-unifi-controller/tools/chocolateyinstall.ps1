@@ -2,8 +2,8 @@
 
 $packageName= 'unifi-controller'
 $toolsDir   = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
-$url        = 'https://dl.ui.com/unifi/10.6.109/UniFi-installer.exe'
-$checksum   = '7c2074c62f8f8a4459c7011d9795343967a3fc9d33245c634d9a64034684fc76'
+$url        = 'https://dl.ui.com/unifi/10.6.111/UniFi-installer.exe'
+$checksum   = '14adb9c980561b96446a0ee89bbf305a7b62b39b27a31cd7db4c9a3d5b48ba1b'
 
 $packageArgs = @{
   packageName   = $packageName
