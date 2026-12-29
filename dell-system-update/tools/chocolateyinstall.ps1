@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop';
 $toolsDir     = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 
-$url64 = 'https://downloads.dell.com/FOLDER15213121M/1/Systems-Management_Application_RDVR3_WN64_2.3.0.2_A00.EXE'
-$checksum64 = 'c2be5314ea65bc4b708de7c35fb59613'
+$url64 = 'https://downloads.dell.com/FOLDER15366817M/1/Systems-Management_Application_CCK15_WN64_2.3.0.3_A00.EXE'
+$checksum64 = 'c7392e9477c4808b329c7a73853c0f89'
 
 $packageArgs = @{
   packageName   = $env:ChocolateyPackageName

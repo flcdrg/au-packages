@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop'; # stop on all errors
 
-$url = 'https://download.jetbrains.com/resharper/dotUltimate.2026.3.2/JetBrains.ReSharper.CommandLineTools.2026.3.2.zip'
-$checksum = '17c05815f0f93d218360e3219413aeef7b58a415b198c955eedc33302f6a4f2b'
+$url = 'https://download.jetbrains.com/resharper/dotUltimate.2026.3.2.1/JetBrains.ReSharper.CommandLineTools.2026.3.2.1.zip'
+$checksum = '3be553ebc7cf9c1ce99536bb0d968d8e07199198d16dc1a3b84a68e3fb1ad922'
 
 $installPath  = $(Split-Path -parent $MyInvocation.MyCommand.Definition)
 
