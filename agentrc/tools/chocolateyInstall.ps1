@@ -1,16 +1,12 @@
 ﻿$ErrorActionPreference = 'Stop'
 . "$PSScriptRoot\Invoke-AgentRcNpm.ps1"
+. "$PSScriptRoot\Get-AgentRcChocolateyVersion.ps1"
 
-$npmPackageVersion = '2.0.1-103'
+$npmPackageVersion = '2.0.1-107'
 if ($npmPackageVersion -notmatch '^\d+\.\d+\.\d+(?:-[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*)?$') {
     throw "Unexpected npm package version '$npmPackageVersion'."
 }
-$packageVersion = $npmPackageVersion
-$prereleaseSeparator = $npmPackageVersion.IndexOf('-')
-if ($prereleaseSeparator -ge 0) {
-    $packageVersion = $npmPackageVersion.Substring(0, $prereleaseSeparator + 1) +
-        $npmPackageVersion.Substring($prereleaseSeparator + 1).Replace('.', '')
-}
+$packageVersion = Get-AgentRcChocolateyVersion $npmPackageVersion
 if ($env:ChocolateyPackageVersion -ne $packageVersion) {
     throw "Expected Chocolatey package version $packageVersion but found $env:ChocolateyPackageVersion."
 }
@@ -32,11 +28,12 @@ $npmCommand = Get-Command npm.cmd -ErrorAction SilentlyContinue
 if (-not $npmCommand) {
     throw 'npm.cmd was not found. The nodejs-lts dependency must provide Node.js and npm.'
 }
+$npmPath = $npmCommand.Source
 
-$npmPrefixOutput = Invoke-AgentRcNpm -Arguments @('config', 'get', 'prefix') -CaptureOutput
+$npmPrefixOutput = Invoke-AgentRcNpm -Arguments @('prefix', '--global') -CaptureOutput
 $npmPrefix = "$($npmPrefixOutput | Select-Object -Last 1)".Trim()
-if (-not $npmPrefix -or -not (Test-Path -LiteralPath $npmPrefix -PathType Container)) {
-    throw "The global npm prefix '$npmPrefix' does not exist."
+if (-not $npmPrefix) {
+    throw 'Could not determine the global npm prefix.'
 }
 
 Invoke-AgentRcNpm -Arguments @('install', '--global', "@microsoft/agentrc@$npmPackageVersion")
