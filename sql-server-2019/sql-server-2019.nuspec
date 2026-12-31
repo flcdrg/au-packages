@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>sql-server-2019</id>
-    <version>15.0.2000.20260902</version>
+    <version>15.0.2000.20261231</version>
     <packageSourceUrl>https://github.com/flcdrg/au-packages/tree/master/sql-server-2019</packageSourceUrl>
     <owners>flcdrg</owners>
     <title>Microsoft SQL Server 2019 Developer Edition</title>
@@ -53,12 +53,10 @@ Turn data into answers using the enterprise reporting capabilities of SQL Server
 
 This package will install SQL Server 2019 Developer Edition using an existing .iso file. If a path to an existing .iso is not supplied, it downloads the same .iso that can be obtained from the [SQL Server Basic Installer](https://go.microsoft.com/fwlink/?linkid=853016)'s *Download Media* menu.
 
-The initial release of this package is focused on installing and uninstalling a default instance of SQL Server 2019 Developer Edition.
+Updates to the package will not upgrade an existing SQL Server installation. The package is marked as upgraded, but SQL Server itself remains unchanged.
 
-Future plans include better support for non-default instances (including uninstalling).
-
-Note that the install script makes use of `Mount-DiskImage` as the minimum OS requirements for SQL Server include this cmdlet.
-
+Security and cumulative updates can be applied by using the related [SQL Server 2019 Cumulative Update](https://community.chocolatey.org/packages/sql-server-2019-cumulative-update) package.
+      
 #### Package Parameters
 
 The following package parameters can be set:
@@ -91,6 +89,8 @@ If you allow the package to download the ISO file, it is suggested you run Choco
     <dependencies>
       <!-- All dependencies are met via minimum Windows supported version(s) -->
       <dependency id="chocolatey-core.extension" version="1.3.3" />
+      <!-- ChocolateyPreviousPackageVersion introduced in Chocolatey 2.5.0 -->
+      <dependency id="chocolatey" version="2.5.0" />
     </dependencies>
   </metadata>
   <files>

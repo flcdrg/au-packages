@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>sql-server-2017</id>
-    <version>14.0.1000.20260904</version>
+    <version>14.0.1000.20261231</version>
     <packageSourceUrl>https://github.com/flcdrg/au-packages/tree/master/sql-server-2017</packageSourceUrl>
     <owners>flcdrg</owners>
     <title>Microsoft SQL Server 2017 Developer Edition</title>
@@ -52,10 +52,10 @@ This package will install SQL Server 2017 Developer Edition using an existing .i
 
 The initial release of this package is focused on installing and uninstalling a default instance of SQL Server 2017 Developer Edition.
 
-Future plans include better support for non-default instances (including uninstalling).
+Updates to the package will not upgrade an existing SQL Server installation. The package is marked as upgraded, but SQL Server itself remains unchanged.
 
-Note that the install script makes use of `Mount-DiskImage` as the minimum OS requirements for SQL Server include this cmdlet.
-
+Security and cumulative updates can be applied by using the related [SQL Server 2017 Cumulative Update](https://community.chocolatey.org/packages/sql-server-2017-cumulative-update) package.
+      
 #### Package Parameters
 The following package parameters can be set:
 
@@ -88,6 +88,9 @@ handle files over 500MB. You should use alternate methods of scanning in this ca
       <dependency id="vcredist2015" version="14.0.24215" />
       <dependency id="vcredist2017" version="14.12.25810" />
       <dependency id="chocolatey-core.extension" version="1.3.3" />
+
+      <!-- ChocolateyPreviousPackageVersion introduced in Chocolatey 2.5.0 -->
+      <dependency id="chocolatey" version="2.5.0" />
     </dependencies>
   </metadata>
   <files>
