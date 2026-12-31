@@ -1,5 +1,6 @@
 Import-Module chocolatey-au
 . ../_scripts/GitHub.ps1
+. "$PSScriptRoot\tools\Get-AgentRcChocolateyVersion.ps1"
 
 function global:au_GetLatest {
     try {
@@ -27,11 +28,11 @@ function global:au_GetLatest {
         return 'Ignore'
     }
 
-    $chocolateyVersion = $version
-    $prereleaseSeparator = $version.IndexOf('-')
-    if ($prereleaseSeparator -ge 0) {
-        $chocolateyVersion = $version.Substring(0, $prereleaseSeparator + 1) +
-            $version.Substring($prereleaseSeparator + 1).Replace('.', '')
+    try {
+        $chocolateyVersion = Get-AgentRcChocolateyVersion $version
+    } catch {
+        Write-Warning $_
+        return 'Ignore'
     }
 
     @{

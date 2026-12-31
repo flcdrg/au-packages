@@ -1,7 +1,7 @@
 ﻿$ErrorActionPreference = 'Stop'
 . "$PSScriptRoot\Invoke-AgentRcNpm.ps1"
 
-$npmPackageVersion = '2.0.1-103'
+$npmPackageVersion = '2.0.1-107'
 $npmCommand = Get-Command npm.cmd -ErrorAction SilentlyContinue
 if (-not $npmCommand) {
     throw 'npm.cmd is unavailable; cannot safely remove the AgentRC global npm package.'
