@@ -4,6 +4,13 @@ $url        = 'https://download.microsoft.com/download/E/F/2/EF23C21D-7860-4F05-
 
 . $toolsDir\Get-PendingReboot.ps1
 
+if ($env:ChocolateyPreviousPackageVersion) {
+  Write-Warning "Upgrading an existing installation of SQL Server via this package is not supported. The package is marked as upgraded, but SQL Server is left unchanged."
+  # Restart service as it was probably stopped by chocolateybeforemodify.ps1 script
+  Get-Service -Name 'MSSQLSERVER' -ErrorAction SilentlyContinue | Start-Service -ErrorAction SilentlyContinue
+  return
+} 
+
 $pp = Get-PackageParameters
 
 if ( (!$pp['IGNOREPENDINGREBOOT']) -and (Get-PendingReboot).RebootPending) {

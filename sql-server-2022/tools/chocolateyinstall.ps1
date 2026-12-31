@@ -8,6 +8,13 @@ if ([Version] (Get-CimInstance Win32_OperatingSystem).Version -lt [version] "10.
   Write-Error "SQL Server 2022 requires a minimum of Windows 10 or Windows Server 2016"
 }
 
+if ($env:ChocolateyPreviousPackageVersion) {
+  Write-Warning "Upgrading an existing installation of SQL Server via this package is not supported. The package is marked as upgraded, but SQL Server is left unchanged."
+  # Restart service as it was probably stopped by chocolateybeforemodify.ps1 script
+  Get-Service -Name 'MSSQLSERVER' -ErrorAction SilentlyContinue | Start-Service -ErrorAction SilentlyContinue
+  return
+} 
+
 $pp = Get-PackageParameters
 
 if ( (!$pp['IGNOREPENDINGREBOOT']) -and (Get-PendingReboot).RebootPending) {

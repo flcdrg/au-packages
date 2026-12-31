@@ -4,7 +4,7 @@
   <metadata>
     <id>sql-server-2025</id>
     <!-- https://www.sqlserverversions.com/2021/07/sql-server-2022-versions.html -->
-    <version>17.0.1000.20260902</version>
+    <version>17.0.1000.20261231</version>
     <packageSourceUrl>https://github.com/flcdrg/au-packages/tree/master/sql-server-2025</packageSourceUrl>
     <owners>flcdrg</owners>
     <title>Microsoft SQL Server 2025 Developer Edition</title>
@@ -62,6 +62,10 @@ Cloud agility through Azure
 
 This package will install SQL Server 2025 Developer Enterprise Edition using an existing .iso file. If a path to an existing .iso is not supplied, it downloads the same .iso that can be obtained from the [SQL Server Basic Installer](https://go.microsoft.com/fwlink/p/?linkid=2215158)'s *Download Media* menu.
 
+Updates to the package will not upgrade an existing SQL Server installation. The package is marked as upgraded, but SQL Server itself remains unchanged.
+
+Security and cumulative updates can be applied by using the related [SQL Server 2025 Cumulative Update](https://community.chocolatey.org/packages/sql-server-2025-cumulative-update) package.
+
 #### Package Parameters
 
 The following package parameters can be set:
@@ -94,6 +98,8 @@ If you allow the package to download the ISO file, it is suggested you run Choco
     <releaseNotes>https://learn.microsoft.com/en-us/sql/sql-server/sql-server-2025-release-notes?view=sql-server-ver17</releaseNotes>
     <dependencies>
       <dependency id="netfx-4.7.2" version="4.7.2.0" />
+      <!-- ChocolateyPreviousPackageVersion introduced in Chocolatey 2.5.0 -->
+      <dependency id="chocolatey" version="2.5.0" />
     </dependencies>
   </metadata>
   <files>
